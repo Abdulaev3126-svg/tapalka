@@ -345,25 +345,28 @@
     }
     // === AFK-БОНУС (конец) ===
       // === ОБЛАЧНОЕ СОХРАНЕНИЕ (начало) ===
-    if (tg && tg.CloudStorage) {
+    var tgApp = (window.Telegram && window.Telegram.WebApp) ? window.Telegram.WebApp : null;
+    if (tgApp && tgApp.CloudStorage) {
       var CLOUD_KEY = 'tapalka_cloud';
       function cloudSave() {
         try {
-          tg.CloudStorage.setItem(CLOUD_KEY, JSON.stringify({ S: S, U: U }), function(){});
+          tgApp.CloudStorage.setItem(CLOUD_KEY, JSON.stringify({ S: S, U: U }), function(){});
         } catch(e) {}
       }
-      tg.CloudStorage.getItem(CLOUD_KEY, function(err, data) {
+      tgApp.CloudStorage.getItem(CLOUD_KEY, function(err, data) {
         if (!err && data) {
           try {
             var d = JSON.parse(data);
             if (d.S) { Object.assign(S, d.S); }
-            if (d.U) { Object.assign(U, d.U); } // <-- тут важно d.U, а не U
+            if (d.U) { Object.assign(U, d.U); }
             render();
             save();
           } catch(e) {}
         }
-        setInterval(cloudSave, 5000);
+        setInterval(cloudSave, 2000);
       });
+      tgApp.ready();
+      tgApp.expand();
     }
     // === ОБЛАЧНОЕ СОХРАНЕНИЕ (конец) ===
 
