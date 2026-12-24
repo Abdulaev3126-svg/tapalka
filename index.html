@@ -324,10 +324,27 @@
       render();
     }
   }, 1000);
-
-  load();
-  render();
-})();
+      // === AFK-БОНУС (начало) ===
+    var AFK_KEY = 'tapalka_afk';
+    var now = Date.now();
+    var lastVisit = Number(localStorage.getItem(AFK_KEY)) || 0;
+    localStorage.setItem(AFK_KEY, now);
+    if (lastVisit > 0 && U.auto.lvl > 0) {
+      var secondsAway = Math.floor((now - lastVisit) / 1000);
+      var maxSeconds = 12 * 60 * 60;
+      var paidSeconds = Math.min(secondsAway, maxSeconds);
+      if (paidSeconds > 60) {
+        var earnings = Math.floor((U.auto.lvl / 60) * paidSeconds);
+        S.coins += earnings;
+        S.total += earnings;
+        save();
+        setTimeout(function() {
+          alert('С возвращением! Пока тебя не было, автоклик заработал: +' + earnings.toLocaleString('ru-RU') + ' коинов!');
+        }, 500);
+      }
+    }
+    // === AFK-БОНУС (конец) ===
+  })();
 </script>
 </body>
 </html>
