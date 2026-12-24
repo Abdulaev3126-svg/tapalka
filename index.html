@@ -346,6 +346,8 @@
     // === AFK-БОНУС (конец) ===
       // === ОБЛАЧНОЕ СОХРАНЕНИЕ (начало) ===
     var tgApp = (window.Telegram && window.Telegram.WebApp) ? window.Telegram.WebApp : null;
+      alert('Облако: ' + (tgApp ? (tgApp.CloudStorage ? 'включено' : 'нет') : 'нет'));
+
     if (tgApp && tgApp.CloudStorage) {
       var CLOUD_KEY = 'tapalka_cloud';
       function cloudSave() {
