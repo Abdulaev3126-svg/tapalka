@@ -249,8 +249,10 @@
     ["power","energy","auto"].forEach(function(k){
       document.getElementById("u-" + k + "-lvl").textContent = "Уровень " + U[k].lvl;
       var b = document.getElementById("buy-" + k);
-      b.disabled = S.coins < U[k].cost();
-      b.childNodes[0].nodeValue = U[k].cost().toLocaleString("ru-RU");
+      b.disabled = S.coins < (typeof U[k].cost === 'function' ? U[k].cost() : U[k].cost);
+
+      b.childNodes[0].nodeValue = (typeof U[k].cost === 'function' ? U[k].cost() : U[k].cost).toLocaleString();
+
     });
   }
 
@@ -298,7 +300,8 @@
   function buy(key){
     alert('Покупка: ' + key);
 
-    var cost = U[key].cost();
+    var cost = (typeof U[key].cost === 'function') ? U[key].cost() : U[key].cost;
+
     if (S.coins < cost) return;
     S.coins -= cost;
     U[key].lvl += 1;
