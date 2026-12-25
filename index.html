@@ -364,7 +364,8 @@
           try {
             var d = JSON.parse(data);
             if (d.S) { Object.assign(S, d.S); }
-            if (d.U) { Object.assign(U, d.U); }
+            if (d.U) { for (var k in d.U) { if (U[k]) U[k].lvl = d.U[k].lvl; } }
+
             render();
             save();
           } catch(e) {}
