@@ -298,7 +298,10 @@
   document.getElementById("buy-auto").addEventListener("click", function(){ buy("auto"); });
 
   function buy(key){
-    alert('Покупка: ' + key);
+    function buy(key){
+
+  var cost = (typeof U[key].cost === 'functi...
+
 
     var cost = (typeof U[key].cost === 'function') ? U[key].cost() : U[key].cost;
 
