@@ -296,6 +296,8 @@
   document.getElementById("buy-auto").addEventListener("click", function(){ buy("auto"); });
 
   function buy(key){
+    alert('Покупка: ' + key);
+
     var cost = U[key].cost();
     if (S.coins < cost) return;
     S.coins -= cost;
@@ -373,6 +375,11 @@
       tgApp.expand();
     }
     // === ОБЛАЧНОЕ СОХРАНЕНИЕ (конец) ===
+  // === ОБЛАЧНОЕ СОХРАНЕНИЕ (конец) ===
+
+window.onerror = function(msg, url, line) {
+  alert('Ошибка в строке ' + line + ': ' + msg);
+};
 
   })();
 </script>
